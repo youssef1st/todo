@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>إدارة المهام</title>
+    <link rel="shortcut icon" href="todo.png" type="image/x-icon">
+    <style>
+        /* CSS لصفحة المهام */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f9;
+            color: #333;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+        }
+        .container {
+            width: 90%;
+            max-width: 800px;
+            margin-top: 50px;
+            background-color: #fff;
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 20px;
+        }
+        .header h1 {
+            color: #2c3e50;
+            font-size: 2.5rem;
+        }
+        .task-input-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+        #task-input {
+            flex-grow: 1;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+        #task-input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+        #add-task-button {
+            padding: 12px 25px;
+            background-color: #007bff;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        #add-task-button:hover {
+            background-color: #0056b3;
+        }
+        .tasks-list {
+            list-style: none;
+            padding: 0;
+        }
+        .task-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            background-color: #f9f9f9;
+            border-bottom: 1px solid #e0e0e0;
+            transition: background-color 0.3s;
+        }
+        .task-item:last-child {
+            border-bottom: none;
+        }
+        .task-item:hover {
+            background-color: #f0f2f5;
+        }
+        .task-text {
+            font-size: 18px;
+            color: #444;
+        }
+        .delete-button {
+            background-color: #e74c3c;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+        .delete-button:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>قائمة المهام</h1>
+        </div>
+        <div class="task-input-container">
+            <input type="text" id="task-input" placeholder="أضف مهمة جديدة...">
+            <button id="add-task-button">أضف</button>
+        </div>
+        <ul id="tasks-list" class="tasks-list">
+            </ul>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const taskInput = document.getElementById('task-input');
+            const addButton = document.getElementById('add-task-button');
+            const tasksList = document.getElementById('tasks-list');
+
+            // إضافة مهمة
+            addButton.addEventListener('click', addTask);
+            taskInput.addEventListener('keypress', function(event) {
+                if (event.key === 'Enter') {
+                    addTask();
+                }
+            });
+
+            function addTask() {
+                const taskText = taskInput.value.trim();
+                if (taskText !== '') {
+                    const listItem = document.createElement('li');
+                    listItem.className = 'task-item';
+
+                    const taskSpan = document.createElement('span');
+                    taskSpan.className = 'task-text';
+                    taskSpan.textContent = taskText;
+
+                    const deleteButton = document.createElement('button');
+                    deleteButton.className = 'delete-button';
+                    deleteButton.textContent = '×';
+                    deleteButton.onclick = function() {
+                        listItem.remove();
+                    };
+
+                    listItem.appendChild(taskSpan);
+                    listItem.appendChild(deleteButton);
+                    tasksList.appendChild(listItem);
+
+                    taskInput.value = ''; // مسح حقل الإدخال بعد الإضافة
+                }
+            }
+        });
+    </script>
+</body>
+</html>
